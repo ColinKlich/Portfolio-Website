@@ -17,10 +17,9 @@ function Home2() {
         <div className="about-content">
           <div className="about-text">
             <p>
-              I'm a software engineer who specializes in building secure and efficient systems through automation.
-              <br />
-              <br />
-              I have a passion for cybersecurity and a knack for solving complex problems. I'm adept at working across the stack, from infrastructure to applications, and I'm always looking for new challenges to tackle.
+              I'm a software engineer specializing in building secure, scalable systems. 
+My expertise extends from security and automation to maintaining Kubernetes clusters and fine-tuning LLMs. 
+I thrive on solving complex problems and enjoy working across the full technology stack.
             </p>
           </div>
           <div className="hero-image">

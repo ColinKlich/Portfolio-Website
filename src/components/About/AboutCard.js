@@ -15,6 +15,9 @@ function AboutCard() {
             I've always been fascinated by the challenge of securing complex systems, which led me to specialize in cybersecurity. I enjoy diving deep into security-first architectures, building automated security frameworks, and developing solutions that are not only secure but also efficient and scalable. I believe the best security is built-in, not bolted on.
             <br />
             <br />
+            In my spare time, I also manage a homelab where I experiment with technologies like Kubernetes, Proxmox, and fine-tuning LLMs. This hands-on experience allows me to stay at the forefront of DevOps and MLOps.
+            <br />
+            <br />
             When I'm not securing systems or writing code, I enjoy:
           </p>
           <ul>
