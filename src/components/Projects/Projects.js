@@ -1,5 +1,5 @@
 import React from "react";
-import { Container, Row, Col } from "react-bootstrap";
+import { Container } from "react-bootstrap";
 import ProjectCard from "./ProjectCards";
 import Particle from "../Particle";
 import natours from "../../Assets/Projects/natours.png";
@@ -13,6 +13,8 @@ import llama from "../../Assets/Projects/llama.png"
 import nvda from "../../Assets/Projects/nvda.png"
 import homelab from "../../Assets/Projects/homelab.png"
 import unsloth from "../../Assets/Projects/unsloth.png"
+import docscribe from "../../Assets/Projects/docscribe.png"
+import aegis from "../../Assets/Projects/aegis.png"
 
 function Projects() {
   return (
@@ -25,8 +27,23 @@ function Projects() {
         <p style={{ color: "white" }}>
           Here are a few projects I've worked on recently.
         </p>
-        <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
-          <Col md={4} className="project-card">
+        <div className="projects-grid">
+            <ProjectCard
+              imgPath={docscribe}
+              isBlog={false}
+              title="DocScribe"
+              description="An Obsidian plugin that lets you upload a PDF or PowerPoint (PPTX) file and automatically converts it into clear, organized notes using a Large Language Model (LLM). Built with TypeScript and various LLM APIs."
+              ghLink="https://github.com/ColinKlich/DocScribe"
+              demoLink=""
+            />
+            <ProjectCard
+              imgPath={aegis}
+              isBlog={false}
+              title="Aegis"
+              description="Aegis is a C++ security scanner designed to detect sophisticated threats on Windows systems by leveraging multiple detection techniques through Windows APIs."
+              ghLink="https://github.com/ColinKlich/Aegis"
+              demoLink=""
+            />            
             <ProjectCard
               imgPath={homelab}
               isBlog={false}
@@ -35,18 +52,14 @@ function Projects() {
               ghLink="https://github.com/ColinKlich/homelab"
               demoLink=""
             />
-          </Col>
-          <Col md={4} className="project-card">
             <ProjectCard
               imgPath={petfindr}
               isBlog={false}
               title="Petfindr"
               description="This is a full stack web application designed to help users find their missing pets. It is built with Next.js, Clerk for authentication, Convex for database, Cloudinary for image storage, and currently hosted on Vercel. This is a side project of mine that could grow into a real business. Under development"
-              ghLink=""
+              ghLink="https://github.com/ColinKlich/Petfindr"
               demoLink="https://petfindr.vercel.app/"
             />
-          </Col>
-          <Col md={4} className="project-card">
             <ProjectCard
               imgPath={unsloth}
               isBlog={false}
@@ -55,8 +68,6 @@ function Projects() {
               ghLink="https://github.com/ColinKlich/Unsloth-llm"
               demoLink=""
             />
-          </Col>
-          <Col md={4} className="project-card">
             <ProjectCard
               imgPath={excelBot}
               isBlog={false}
@@ -65,9 +76,7 @@ function Projects() {
               ghLink="https://github.com/ColinKlich/Excel-Column-Comparator"
               demoLink=""
             />
-          </Col>
 
-          <Col md={4} className="project-card">
             <ProjectCard
               imgPath={natours}
               isBlog={false}
@@ -76,9 +85,7 @@ function Projects() {
               ghLink="https://github.com/ColinKlich/Natours"
               demoLink="https://www.natours.dev/"
             />
-          </Col>
 
-          <Col md={4} className="project-card">
             <ProjectCard
               imgPath={traffic}
               isBlog={false}
@@ -87,8 +94,6 @@ function Projects() {
               ghLink="https://github.com/ColinKlich/Traffic-Weather-Dashboard"
               demoLink="https://colinklich.github.io/Traffic-Weather-Dashboard/"              
             />
-          </Col>
-          <Col md={4} className="project-card">
             <ProjectCard
               imgPath={driving}
               isBlog={false}
@@ -97,8 +102,6 @@ function Projects() {
               ghLink="https://github.com/ColinKlich/Self-Driving-Car-JS/"
               demoLink="https://colinklich.github.io/Self-Driving-Car-JS/"              
             />
-          </Col>
-          <Col md={4} className="project-card">
             <ProjectCard
               imgPath={blockchain}
               isBlog={false}
@@ -107,8 +110,6 @@ function Projects() {
               ghLink="https://github.com/ColinKlich/Blockchain"
               demoLink="https://blockchain-topaz.vercel.app/"              
             />
-          </Col>
-          <Col md={4} className="project-card">
             <ProjectCard
               imgPath={scraper}
               isBlog={false}
@@ -117,8 +118,6 @@ function Projects() {
               ghLink="https://github.com/ColinKlich/Webscraper"
               demoLink=""              
             />
-          </Col>
-          <Col md={4} className="project-card">
             <ProjectCard
               imgPath={llama}
               isBlog={false}
@@ -127,8 +126,6 @@ function Projects() {
               ghLink="https://github.com/ColinKlich/scrappyLLM"
               demoLink=""              
             />
-          </Col>
-          <Col md={4} className="project-card">
             <ProjectCard
               imgPath={nvda}
               isBlog={false}
@@ -137,8 +134,7 @@ function Projects() {
               ghLink="https://github.com/ColinKlich/ML-Training"
               demoLink=""              
             />
-          </Col>
-        </Row>
+        </div>
       </Container>
     </Container>
   );
