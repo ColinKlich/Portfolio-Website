@@ -5,7 +5,8 @@
 </h2> 
 
 [![Hosted on Vercel](https://img.shields.io/badge/Hosted%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://www.colinklich.com/)
-[![Built with React](https://img.shields.io/badge/Built%20with-React-61DAFB?style=for-the-badge&logo=react)](https://reactjs.org/)
+[![Built with Next.js](https://img.shields.io/badge/Built%20with-Next.js-000000?style=for-the-badge&logo=nextdotjs)](https://nextjs.org/)
+[![Built with TypeScript](https://img.shields.io/badge/Built%20with-TypeScript-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
 
 <div align="center">
   <img alt="Portfolio Website Demo" src="./Images/readme-img.png" />
@@ -15,7 +16,7 @@
 
 ## Overview
 
-Welcome to my portfolio website repository! This site serves as a comprehensive showcase of my professional journey, featuring my projects, technical skills, and experience. Built with modern web technologies and hosted on Vercel's high-performance platform, it delivers a seamless and responsive user experience.
+Welcome to my portfolio website repository! This site serves as a comprehensive showcase of my professional journey, featuring my projects, technical skills, and experience. Built with Next.js, TypeScript, and Tailwind CSS, hosted on Vercel's high-performance platform.
 
 ## 🚀 Live Demo
 
@@ -23,23 +24,25 @@ Visit my portfolio at [colinklich.com](https://www.colinklich.com/) – Powered 
 
 ## 🛠️ Tech Stack
 
-- **Frontend Framework:** React.js with Hooks
-- **Build Tool:** Vite
-- **UI/Components:** React-Bootstrap
-- **Styling:** Custom CSS3 with modern features
+- **Frontend Framework:** React.js with Next.js 16 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS + custom CSS variables (Yamaha Blue livery)
+- **Icons:** Lucide React
 - **Deployment:** Vercel Platform
 - **Version Control:** Git & GitHub
 
 ## ✨ Key Features
 
-- 🎯 Clean, modern UI design
+- 🏍️ Yamaha R1-themed motorcycle animations & tachometer HUD
+- 🎨 Liquid glass UI with dynamic specular highlights
 - 📱 Fully responsive across all devices
-- 🖼️ Dynamic project gallery
+- 🖼️ Dynamic project gallery with GitHub/demo links
 - 📄 Downloadable resume
 - 🌐 Professional social links
-- ⚡ Fast page loads with Vercel
-- 🔄 Continuous deployment
-- 🎨 Custom animations and transitions
+- ⚡ Fast page loads with static generation
+- 🔄 Continuous deployment on push to main
+- 🌙 Dark/light theme support
+- 📄 Auto-generated sitemap
 
 ## 💻 Development
 
@@ -55,6 +58,12 @@ npm install
 
 # Start the development server
 npm run dev
+
+# Build for production
+npm run build
+
+# Run production server
+npm run start
 ```
 
 ## 🌟 Deployment
