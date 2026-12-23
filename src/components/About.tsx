@@ -45,6 +45,18 @@ export default function About() {
               the content. And yes, I&apos;m taking on one custom SaaS project if it&apos;s
               the right fit.
             </p>
+            <p className="mt-4.5 text-ink-2 text-[16.5px]">
+              My books are available on{' '}
+              <a
+                href="https://www.amazon.com/stores/Colin-Klich/author/B0H9SF8QZC"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-bright font-semibold hover:underline"
+              >
+                Amazon
+              </a>
+              .
+            </p>
 
             <div className="quote glass p-6 rounded-[32px] mt-6 border-l-4 border-blue-bright" data-glass data-reveal>
               <p className="text-ink-2 text-[15px] italic leading-[1.6] mb-2">
