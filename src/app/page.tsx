@@ -1,6 +1,5 @@
-'use client';
-
-import { useEffect } from 'react';
+import Ride from '@/components/Ride';
+import Effects from '@/components/Effects';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Work from '@/components/Work';
@@ -10,35 +9,19 @@ import SaaS from '@/components/SaaS';
 import About from '@/components/About';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
-import R1Rig from '@/components/R1Rig';
-import TachHUD from '@/components/TachHUD';
-import Rail from '@/components/Rail';
-import Slipstream from '@/components/Slipstream';
-import Ambient from '@/components/Ambient';
-import Grain from '@/components/Grain';
-import ScrollReveal from '@/components/ScrollReveal';
-import AnimationController from '@/components/AnimationController';
 
 export default function Page() {
-  useEffect(() => {
-    const yearEl = document.getElementById('year');
-    if (yearEl) yearEl.textContent = new Date().getFullYear().toString();
-  }, []);
-
   return (
-    <div className="min-h-screen flex flex-col relative z-10">
-      <Ambient />
-      <Grain />
-      <R1Rig />
-      <Rail />
-      <TachHUD />
-      <Slipstream />
-      <AnimationController />
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Ride />
+      <Effects />
 
-      <Navbar />
-
-      <main id="top">
-        <ScrollReveal>
+      <div className="page">
+        <Navbar />
+        <main id="main" tabIndex={-1}>
           <Hero />
           <Work />
           <Books />
@@ -46,10 +29,9 @@ export default function Page() {
           <SaaS />
           <About />
           <Contact />
-        </ScrollReveal>
-      </main>
-
+        </main>
+      </div>
       <Footer />
-    </div>
+    </>
   );
 }

@@ -1,41 +1,59 @@
-import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+const interTight = Inter_Tight({
+  subsets: ['latin'],
+  variable: '--font-inter-tight',
+  weight: ['500', '600', '700'],
+  display: 'swap',
+});
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains',
+  weight: ['500', '600', '700'],
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
-  title: 'Colin Klich — Software Engineer, Writer, Creator',
+  metadataBase: new URL('https://www.colinklich.com'),
+  title: 'Colin Klich | Software Engineer, Writer, Creator',
   description:
     'Software engineer building Alignlee and twostrokemix. Writing books. Making content on tech, AI and personal finance. Available for custom SaaS builds.',
+  openGraph: {
+    title: 'Colin Klich | Software Engineer, Writer, Creator',
+    description:
+      'Software engineer building Alignlee and twostrokemix. Writing books and making content on tech, AI and money.',
+    type: 'website',
+  },
+  // icon.svg, favicon.ico and apple-icon.png in src/app are picked up automatically
 };
 
-export const viewport = {
-  themeColor: '#fbfcfe',
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f6f8fc' },
+    { media: '(prefers-color-scheme: dark)', color: '#04060c' },
+  ],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+/* Runs before paint: sets theme (no flash) and flags JS so reveals can hide content safely. */
+const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);})();`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${interTight.variable} ${mono.variable}`}
+    >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){
-  var t;
-  try { t = localStorage.getItem('theme'); } catch(e){}
-  if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', t);
-})();`,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        <link rel="preload" as="image" href="/images/r1.webp" type="image/webp" />
       </head>
-      <body className={`${inter.variable} font-swan antialiased text-ink bg-paper selection:bg-blue-bright/28 overflow-x-hidden`}>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

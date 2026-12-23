@@ -1,106 +1,66 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useRef, useState } from 'react';
+import { Check, Copy, Github, Instagram, Mail, Youtube } from 'lucide-react';
+import { site } from '@/content/site';
+
+const socials = [
+  { href: site.links.github, label: 'GitHub', icon: Github },
+  { href: site.links.youtube, label: 'YouTube', icon: Youtube },
+  { href: site.links.instagram, label: 'Instagram', icon: Instagram },
+  { href: site.links.medium, label: 'Blog' },
+  { href: site.links.alignlee, label: 'Alignlee' },
+  { href: site.links.twostrokemix, label: 'twostrokemix' },
+];
 
 export default function Contact() {
-  const copyBtnRef = useRef<HTMLButtonElement>(null);
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
 
-  useEffect(() => {
-    const btn = copyBtnRef.current;
-    if (!btn) return;
-    const original = btn.textContent?.trim();
-    const handleClick = async () => {
-      const email = btn.dataset.email;
-      if (!email) return;
-      try {
-        await navigator.clipboard.writeText(email);
-        btn.textContent = 'Copied ✓';
-        setTimeout(() => {
-          btn.textContent = original;
-        }, 1600);
-      } catch {
-        window.location.href = `mailto:${email}`;
-      }
-    };
-    btn.addEventListener('click', handleClick);
-    return () => btn.removeEventListener('click', handleClick);
-  }, []);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(site.email);
+      setCopied(true);
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${site.email}`;
+    }
+  };
 
   return (
-    <section className="section section--tight py-22.5" id="contact">
-      <div className="wrap relative z-2">
-        <div className="contact-card glass p-14 px-11 rounded-[32px] text-center mt-9 z-2" data-glass data-reveal>
-          <h2 className="text-[clamp(30px,4.2vw,48px)] letter-spacing-tight" data-reveal>
-            Let&apos;s build something.
-          </h2>
-          <p className="mt-4.5 mx-auto text-ink-2 text-[16.5px] max-w-44ch leading-[1.55]" data-reveal>
-            Custom SaaS, a collaboration, or just a good question —
-            my inbox is open.
-          </p>
+    <section className="section section--tight" id="contact" aria-labelledby="contact-title">
+      <div className="wrap">
+        <div className="contact glass" data-reveal>
+          <p className="eyebrow">Contact</p>
+          <h2 id="contact-title">Let&apos;s build something.</h2>
+          <p>A custom SaaS, a collaboration, or just a good question. My inbox is open.</p>
 
-          <div className="contact__actions flex gap-2.5 justify-center mt-8.5 flex-wrap">
-            <button
-              ref={copyBtnRef}
-              className="btn btn--solid"
-              id="copyEmail"
-              data-email="hello@colinklich.com"
-              data-reveal
-            >
-              hello@colinklich.com
+          <div className="contact__actions">
+            <a className="btn btn--solid" href={`mailto:${site.email}`}>
+              <Mail size={16} aria-hidden="true" />
+              {site.email}
+            </a>
+            <button type="button" className="btn btn--ghost" onClick={copy}>
+              {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+              {copied ? 'Copied' : 'Copy email'}
             </button>
-            <a
-              href="https://youtube.com/@colinklich"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn--ghost"
-              data-reveal
-            >
-              YouTube ↗
-            </a>
+            <span className="sr-only" aria-live="polite">
+              {copied ? 'Email address copied to clipboard' : ''}
+            </span>
           </div>
 
-          <div className="socials flex gap-2 justify-center mt-7.5 flex-wrap" data-reveal>
-            <a
-              href="https://instagram.com/colinklich"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-ink-2 px-2 py-1 rounded-full shadow-[inset_0_0_0_1px_var(--line)] transition-all hover:text-ink hover:shadow-[inset_0_0_0_1px_rgba(10,13,22,0.2)] hover:-translate-y-[1px]"
-            >
-              Instagram
-            </a>
-            <a
-              href="https://youtube.com/@colinklich"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-ink-2 px-2 py-1 rounded-full shadow-[inset_0_0_0_1px_var(--line)] transition-all hover:text-ink hover:shadow-[inset_0_0_0_1px_rgba(10,13,22,0.2)] hover:-translate-y-[1px]"
-            >
-              YouTube
-            </a>
-            <a
-              href="https://github.com/colinklich"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-ink-2 px-2 py-1 rounded-full shadow-[inset_0_0_0_1px_var(--line)] transition-all hover:text-ink hover:shadow-[inset_0_0_0_1px_rgba(10,13,22,0.2)] hover:-translate-y-[1px]"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://alignlee.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-ink-2 px-2 py-1 rounded-full shadow-[inset_0_0_0_1px_var(--line)] transition-all hover:text-ink hover:shadow-[inset_0_0_0_1px_rgba(10,13,22,0.2)] hover:-translate-y-[1px]"
-            >
-              Alignlee
-            </a>
-            <a
-              href="https://twostrokemix.org"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-ink-2 px-2 py-1 rounded-full shadow-[inset_0_0_0_1px_var(--line)] transition-all hover:text-ink hover:shadow-[inset_0_0_0_1px_rgba(10,13,22,0.2)] hover:-translate-y-[1px]"
-            >
-              twostrokemix
-            </a>
-          </div>
+          <ul className="socials">
+            {socials.map(({ href, label, icon: Icon }) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noopener noreferrer">
+                  {Icon && <Icon size={16} aria-hidden="true" />}
+                  {label}
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

@@ -1,85 +1,58 @@
+# colinklich.com
 
-<h2 align="center">
-  Portfolio Website - Colin Klich<br/>
-  <a href="https://www.colinklich.com/" target="_blank">colinklich.com</a>
-</h2> 
+Personal site for Colin Klich: software projects, books, content, and contact. Live at [colinklich.com](https://www.colinklich.com/).
 
-[![Hosted on Vercel](https://img.shields.io/badge/Hosted%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://www.colinklich.com/)
-[![Built with Next.js](https://img.shields.io/badge/Built%20with-Next.js-000000?style=for-the-badge&logo=nextdotjs)](https://nextjs.org/)
-[![Built with TypeScript](https://img.shields.io/badge/Built%20with-TypeScript-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+![Screenshot of the site](./Images/readme-img.png)
 
-<div align="center">
-  <img alt="Portfolio Website Demo" src="./Images/readme-img.png" />
-</div>
+## Design
 
-<br/>
+The page is one long scroll of liquid-glass panels over a fixed background scene. A Yamaha R1 in racing blue rides a minimal road in the lower middle of the screen and moves left to right as you scroll through the page.
 
-## Overview
+Scroll speed acts as the throttle. The bike cruises in first gear while you read and shifts up as you scroll faster. A tachometer in the bottom-right corner shows RPM, the current gear, and speed. The RPM falls on each upshift, and shift lights flash near the redline. On phones the dial collapses into a small pill so it doesn't cover content.
 
-Welcome to my portfolio website repository! This site serves as a comprehensive showcase of my professional journey, featuring my projects, technical skills, and experience. Built with Next.js, TypeScript, and Tailwind CSS, hosted on Vercel's high-performance platform.
+Light and dark themes follow the system setting and can be toggled from the nav. With `prefers-reduced-motion` turned on, the bike stays parked and the tachometer is hidden.
 
-## 🚀 Live Demo
+## Stack
 
-Visit my portfolio at [colinklich.com](https://www.colinklich.com/) – Powered by Vercel's global edge network for optimal performance.
+- Next.js 16 (App Router, single statically prerendered page)
+- React 19, TypeScript
+- Plain CSS with design tokens in `src/app/globals.css`; Tailwind is installed for one-off utilities
+- Lucide icons
+- Hosted on Vercel
 
-## 🛠️ Tech Stack
+## Project layout
 
-- **Frontend Framework:** React.js with Next.js 16 (App Router)
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS + custom CSS variables (Yamaha Blue livery)
-- **Icons:** Lucide React
-- **Deployment:** Vercel Platform
-- **Version Control:** Git & GitHub
+```
+src/
+  app/
+    layout.tsx       fonts, metadata, theme boot script
+    page.tsx         section order
+    globals.css      tokens, glass, scene, tachometer, sections
+    sitemap.ts
+    manifest.ts
+  components/
+    Ride.tsx         background scene + tachometer, one rAF loop
+    Effects.tsx      scroll reveals, glass highlight
+    Navbar.tsx       nav, theme toggle, mobile menu
+    Hero.tsx, Work.tsx, Books.tsx, ContentHub.tsx, SaaS.tsx, About.tsx, Contact.tsx, Footer.tsx
+  content/
+    site.ts          links, projects, books, videos (edit copy here)
+public/
+  images/r1.webp     the bike
+  ColinKlichResume.pdf
+```
 
-## ✨ Key Features
+Most copy changes only touch `src/content/site.ts`.
 
-- 🏍️ Yamaha R1-themed motorcycle animations & tachometer HUD
-- 🎨 Liquid glass UI with dynamic specular highlights
-- 📱 Fully responsive across all devices
-- 🖼️ Dynamic project gallery with GitHub/demo links
-- 📄 Downloadable resume
-- 🌐 Professional social links
-- ⚡ Fast page loads with static generation
-- 🔄 Continuous deployment on push to main
-- 🌙 Dark/light theme support
-- 📄 Auto-generated sitemap
-
-## 💻 Development
+## Development
 
 ```bash
-# Clone the repository
-git clone https://github.com/ColinKlich/Portfolio-Website.git
-
-# Navigate to the project
-cd Portfolio-Website
-
-# Install dependencies
 npm install
-
-# Start the development server
-npm run dev
-
-# Build for production
+npm run dev      # http://localhost:3000
 npm run build
-
-# Run production server
 npm run start
 ```
 
-## 🌟 Deployment
+## Deployment
 
-This site is hosted on Vercel with automatic deployments from the main branch. Every push triggers a new build and deployment, ensuring the live site is always up to date.
-
-## 📝 License
-
-This project is open source and available under the MIT License.
-
----
-
-### 🙏 Acknowledgments
-
-Originally inspired by [Soumyajit4419's Portfolio](https://github.com/soumyajit4419/Portfolio), with significant customizations and improvements.
-
-### ⭐ Support
-
-If you find this project helpful, please consider giving it a star!
+Vercel builds and deploys every push to `main`.

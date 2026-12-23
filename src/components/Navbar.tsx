@@ -1,128 +1,142 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
-import { Sun, Moon, ArrowUpRight } from 'lucide-react';
-import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
+import { navLinks, site } from '@/content/site';
+import Logo from '@/components/Logo';
 
-const links = [
-  { href: '#work', label: 'Work' },
-  { href: '#books', label: 'Books' },
-  { href: '#content', label: 'Content' },
-  { href: '#saas', label: 'SaaS' },
-  { href: '#about', label: 'About' },
-];
+type Theme = 'light' | 'dark';
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const navRef = useRef<HTMLDivElement>(null);
-  const themeToggleRef = useRef<HTMLButtonElement>(null);
+  const [theme, setTheme] = useState<Theme | null>(null);
+  const [active, setActive] = useState<string>('');
+  const [open, setOpen] = useState(false);
 
+  /* theme: the boot script in layout already applied it; mirror it into state */
   useEffect(() => {
-    const handleScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 12);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    setTheme((document.documentElement.getAttribute('data-theme') as Theme) || 'light');
   }, []);
 
   const toggleTheme = () => {
-    const html = document.documentElement;
-    const current = html.getAttribute('data-theme') || 'light';
-    const next = current === 'dark' ? 'light' : 'dark';
-    html.setAttribute('data-theme', next);
-    themeToggleRef.current?.setAttribute(
-      'aria-label',
-      next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
-    );
-    themeToggleRef.current?.setAttribute('aria-pressed', next === 'dark');
+    const next: Theme = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    setTheme(next);
     try {
       localStorage.setItem('theme', next);
     } catch {}
   };
 
+  /* active section highlight */
+  useEffect(() => {
+    const sections = navLinks
+      .map((l) => document.querySelector<HTMLElement>(l.href))
+      .filter((s): s is HTMLElement => !!s);
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(`#${e.target.id}`);
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    sections.forEach((s) => io.observe(s));
+    const onTop = () => {
+      if (window.scrollY < 200) setActive('');
+    };
+    window.addEventListener('scroll', onTop, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener('scroll', onTop);
+    };
+  }, []);
+
+  /* mobile menu: close on Escape or when resized to desktop */
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const mq = window.matchMedia('(min-width: 921px)');
+    const onMq = () => mq.matches && setOpen(false);
+    document.addEventListener('keydown', onKey);
+    mq.addEventListener('change', onMq);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      mq.removeEventListener('change', onMq);
+    };
+  }, [open]);
+
+  const isDark = theme === 'dark';
+
   return (
-    <div className="sticky top-0 z-50 pb-3">
-      <nav
-        ref={navRef}
-        className={`glass mx-auto max-w-[1120px] flex items-center gap-4.5 px-6 py-2.25 rounded-full transition-all duration-300 ${
-          scrolled ? 'shadow-nav-scrolled' : ''
-        }`}
-      >
-        <Link href="#top" className="brand">
-          Colin Klich
-        </Link>
-        <div className="nav__links ml-auto hidden md:flex gap-1">
-          {links.map((l) => (
+    <header className="nav-wrap">
+      <nav className="nav glass" aria-label="Primary">
+        <a className="brand" href="#main" onClick={() => setOpen(false)}>
+          <Logo className="brand__mark" />
+          {site.name}
+        </a>
+
+        <div className="nav__links">
+          {navLinks.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="text-xs font-medium text-ink-2 px-3 py-1.75 rounded-full transition-colors hover:text-ink hover:bg-white/55"
+              className="nav__link"
+              aria-current={active === l.href ? 'true' : undefined}
             >
               {l.label}
             </a>
           ))}
-          <a
-            href="/ColinKlichResume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-medium text-ink-2 px-3 py-1.75 rounded-full transition-colors hover:text-ink hover:bg-white/55"
-          >
-            Resume
-          </a>
-          <a
-            href="https://medium.com/@colinklich23"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-medium text-ink-2 px-3 py-1.75 rounded-full transition-colors hover:text-ink hover:bg-white/55"
-          >
-            Blog
+          <a className="nav__link" href={site.resume} target="_blank" rel="noopener noreferrer">
+            Résumé
           </a>
         </div>
-        <div className="nav__right flex items-center gap-2 ml-2">
+
+        <div className="nav__right">
           <button
-            ref={themeToggleRef}
-            className="w-9 h-9 rounded-full grid place-items-center border-none cursor-pointer font-swan text-ink transition-all duration-300 hover:-translate-y-[1px] active:scale-94"
+            type="button"
+            className="icon-btn"
             onClick={toggleTheme}
-            aria-label="Switch to dark mode"
-            aria-pressed="false"
-            title="Toggle theme"
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDark ? 'Light mode' : 'Dark mode'}
           >
-            <svg
-              className="icon-sun hidden w-4 h-4"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            >
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-            </svg>
-            <svg
-              className="icon-moon w-4 h-4"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-            </svg>
+            {/* render nothing until mounted to avoid an icon flash/mismatch */}
+            {theme === null ? null : isDark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <Link
-            href="#contact"
-            className="btn btn--solid btn--sm"
-          >
+          <a className="btn btn--solid btn--sm nav__cta" href="#contact">
             Get in touch
-          </Link>
+          </a>
+          <button
+            type="button"
+            className="icon-btn nav__menu-btn"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
         </div>
       </nav>
-    </div>
+
+      {open && (
+        <div id="mobile-menu" className="mobile-menu glass">
+          {navLinks.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              aria-current={active === l.href ? 'true' : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {l.label}
+            </a>
+          ))}
+          <a href={site.resume} target="_blank" rel="noopener noreferrer">
+            Résumé (PDF)
+          </a>
+          <a href="#contact" onClick={() => setOpen(false)}>
+            Get in touch
+          </a>
+        </div>
+      )}
+    </header>
   );
 }
