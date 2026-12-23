@@ -1,5 +1,6 @@
 import type { StaticImageData } from 'next/image';
 
+import algomapImg from '@/Assets/Projects/algomap.png';
 import natoursImg from '@/Assets/Projects/natours.png';
 import trafficImg from '@/Assets/Projects/traffic-dashboard.png';
 import petfindrImg from '@/Assets/Projects/petfindr.png';
@@ -77,6 +78,15 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    title: 'AlgoMap',
+    description:
+      'Visualize and compare pathfinding algorithms like A*, Dijkstra, and BFS on real OpenStreetMap data. The map front end routes requests through Tailscale to my locally hosted Kubernetes cluster, which does the processing.',
+    image: algomapImg,
+    ghLink: 'https://github.com/ColinKlich/AlgoMap',
+    demoLink: 'https://algomap.colinklich.com',
+    tags: ['OpenStreetMap', 'Tailscale', 'Kubernetes', 'Algorithms'],
+  },
   {
     title: 'DocScribe',
     description:
