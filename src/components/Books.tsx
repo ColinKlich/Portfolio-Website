@@ -34,6 +34,16 @@ export default function Books() {
         <div className="books">
           {books.map((b) => (
             <article key={b.title} className="book glass lift" data-reveal>
+              {b.cover && (
+                <div className="book__cover" data-reveal>
+                  <img
+                    src={b.cover}
+                    alt={b.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              )}
               <span className="badge">{b.status}</span>
               <h3>{b.title}</h3>
               <p className="book__premise">{b.premise}</p>

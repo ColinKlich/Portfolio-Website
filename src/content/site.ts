@@ -24,7 +24,7 @@ export const site = {
     youtube: 'https://youtube.com/@colinklich',
     instagram: 'https://instagram.com/colinklich',
     medium: 'https://medium.com/@colinklich23',
-    amazon: 'https://www.amazon.com/stores/Colin-Klich/author/B0H9SF8QZC',
+    amazon: 'https://www.amazon.com/author/colinklich',
     alignlee: 'https://alignlee.com',
     twostrokemix: 'https://twostrokemix.org',
   },
@@ -199,23 +199,58 @@ export const projects: Project[] = [
 
 export const books = [
   {
-    status: 'Drafting',
-    title: "The Builder's Ledger",
+    status: 'Published',
+    title: "This Is Fine: The Absurdist's Guide to the Burning Room",
+    cover: 'https://m.media-amazon.com/images/I/61m2n7YtrHL.jpg',
     premise:
-      'Personal finance for people who build things. How engineers and indie creators can think about money, risk and leverage without turning their life into a spreadsheet.',
-    excerpt: 'The first dollar you earn is a tool. The first dollar you keep is a decision.',
-    progress: 42,
-    progressLabel: 'Chapter 6 of 14',
+      'Cultural criticism for people who cope by cracking the joke before the feeling lands. Drawing on Camus, Frankl, Dunbar, and KC Green, this is an absurdist guide to burnout, digital noise, and finding calm when the room is on fire.',
+    excerpt:
+      "Forty tragedies before breakfast, and your village-sized brain was never built to hold a single one of them.",
+    progress: 100,
+    progressLabel: 'Available on Amazon',
   },
   {
-    status: 'Outlining',
-    title: 'Shipping Small',
+    status: 'Published',
+    title: 'The Disgraced Son (Legacy Trilogy Book 1)',
+    cover: 'https://m.media-amazon.com/images/I/819yhB5AegL.jpg',
     premise:
-      'A field guide to side projects that actually get finished. Short chapters on scope, momentum, and the psychology of shipping something nobody asked for.',
+      "Book I of The Legacy Trilogy. Kael Ashenvane, son of an executed traitor, carries a blood oath to restore his house—or die trying. A complete three-book epic fantasy series.",
     excerpt:
-      "Every side project dies at the same place: the gap between 'this is fun' and 'this is work'.",
-    progress: 18,
-    progressLabel: 'Outline + 2 chapters',
+      'His father died a traitor. Kael will make the name mean something else—or die wearing it.',
+    progress: 100,
+    progressLabel: 'Available on Amazon',
+  },
+  {
+    status: 'Published',
+    title: 'The Sea of Storms (Legacy Trilogy Book 2)',
+    cover: 'https://m.media-amazon.com/images/I/81sSn-RNJlL.jpg',
+    premise:
+      "Book II of The Legacy Trilogy. The dragon-slayer legend is a lie, and the sea is the only place left to hide. A complete three-book epic fantasy series.",
+    excerpt:
+      'The dragon-slayer legend is a lie—and the sea is the only place left to hide from it.',
+    progress: 100,
+    progressLabel: 'Available on Amazon',
+  },
+  {
+    status: 'Published',
+    title: 'The Crown of Ashes (Legacy Trilogy Book 3)',
+    cover: 'https://m.media-amazon.com/images/I/81LoeNiyvOL.jpg',
+    premise:
+      "Book III of The Legacy Trilogy—the epic conclusion. The dragon he never slew is alive, and it is hunting him.",
+    excerpt: 'The dragon he never slew is alive, and it is hunting him.',
+    progress: 100,
+    progressLabel: 'Available on Amazon',
+  },
+  {
+    status: 'Published',
+    title: 'Worth More When You\'re Gone: The Quiet Economics of Being Invisible at Work',
+    cover: 'https://m.media-amazon.com/images/I/71s-o2RP4WL.jpg',
+    premise:
+      'A look at the math and blind spots inside the conference room—what preventive work costs, and what it\'s worth when you\'re gone. For readers of Bullshit Jobs, Four Thousand Weeks, and Thinking in Bets.',
+    excerpt:
+      "The better you are at your job, the less anyone sees what it costs to keep the building running.",
+    progress: 100,
+    progressLabel: 'Available on Amazon',
   },
 ];
 

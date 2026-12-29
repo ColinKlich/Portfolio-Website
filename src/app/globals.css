@@ -1300,6 +1300,23 @@ html[data-theme='dark'] .badge {
   font-size: 26px;
   letter-spacing: -0.03em;
 }
+.book__cover {
+  margin-bottom: 18px;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+html[data-theme='dark'] .book__cover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.book__cover img {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
 .book__premise {
   flex: 1;
   margin-top: 12px;
