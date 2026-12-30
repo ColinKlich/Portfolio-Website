@@ -18,14 +18,27 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.colinklich.com'),
-  title: 'Colin Klich | Software Engineer, Writer, Creator',
+  title: {
+    default: 'Colin Klich | Software Engineer, Writer, Creator',
+    template: '%s | Colin Klich',
+  },
   description:
-    'Software engineer building Alignlee and twostrokemix. Writing books. Making content on tech, AI and personal finance. Available for custom SaaS builds.',
+    'Software engineer building Alignlee and twostrokemix. Author of The Legacy Trilogy, This Is Fine, and Worth More When You\'re Gone. Making content on tech, AI, and personal finance.',
+  authors: [{ name: 'Colin Klich', url: 'https://www.colinklich.com/books' }],
+  creator: 'Colin Klich',
+  publisher: 'Colin Klich',
   openGraph: {
+    siteName: 'Colin Klich',
     title: 'Colin Klich | Software Engineer, Writer, Creator',
     description:
-      'Software engineer building Alignlee and twostrokemix. Writing books and making content on tech, AI and money.',
+      'Software engineer building Alignlee and twostrokemix. Author of epic fantasy and nonfiction, making content on tech, AI and money.',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Colin Klich | Software Engineer, Writer, Creator',
+    description:
+      'Software engineer building Alignlee and twostrokemix. Author of The Legacy Trilogy, This Is Fine, and Worth More When You\'re Gone.',
   },
   // icon.svg, favicon.ico and apple-icon.png in src/app are picked up automatically
 };
@@ -46,6 +59,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${inter.variable} ${interTight.variable} ${mono.variable}`}
     >

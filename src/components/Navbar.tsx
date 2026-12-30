@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { navLinks, site } from '@/content/site';
 import Logo from '@/components/Logo';
@@ -8,6 +10,8 @@ import Logo from '@/components/Logo';
 type Theme = 'light' | 'dark';
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === '/';
   const [theme, setTheme] = useState<Theme | null>(null);
   const [active, setActive] = useState<string>('');
   const [open, setOpen] = useState(false);
@@ -26,9 +30,14 @@ export default function Navbar() {
     } catch {}
   };
 
-  /* active section highlight */
+  /* active section highlight on home page */
   useEffect(() => {
+    if (!isHome) {
+      setActive('');
+      return;
+    }
     const sections = navLinks
+      .filter((l) => l.href.startsWith('#'))
       .map((l) => document.querySelector<HTMLElement>(l.href))
       .filter((s): s is HTMLElement => !!s);
     const io = new IntersectionObserver(
@@ -48,7 +57,7 @@ export default function Navbar() {
       io.disconnect();
       window.removeEventListener('scroll', onTop);
     };
-  }, []);
+  }, [isHome]);
 
   /* mobile menu: close on Escape or when resized to desktop */
   useEffect(() => {
@@ -64,27 +73,40 @@ export default function Navbar() {
     };
   }, [open]);
 
+  const resolveHref = (href: string) => {
+    if (href.startsWith('#')) return isHome ? href : `/${href}`;
+    return href;
+  };
+
+  const isLinkCurrent = (href: string) => {
+    if (href.startsWith('#')) return isHome && active === href ? 'true' : undefined;
+    return pathname === href || pathname.startsWith(`${href}/`) ? 'page' : undefined;
+  };
+
   const isDark = theme === 'dark';
 
   return (
     <header className="nav-wrap">
       <nav className="nav glass" aria-label="Primary">
-        <a className="brand" href="#main" onClick={() => setOpen(false)}>
+        <Link className="brand" href={isHome ? '#main' : '/'} onClick={() => setOpen(false)}>
           <Logo className="brand__mark" />
           {site.name}
-        </a>
+        </Link>
 
         <div className="nav__links">
-          {navLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="nav__link"
-              aria-current={active === l.href ? 'true' : undefined}
-            >
-              {l.label}
-            </a>
-          ))}
+          {navLinks.map((l) => {
+            const href = resolveHref(l.href);
+            const current = isLinkCurrent(l.href);
+            return l.href.startsWith('#') && isHome ? (
+              <a key={l.href} href={href} className="nav__link" aria-current={current}>
+                {l.label}
+              </a>
+            ) : (
+              <Link key={l.href} href={href} className="nav__link" aria-current={current}>
+                {l.label}
+              </Link>
+            );
+          })}
           <a className="nav__link" href={site.resume} target="_blank" rel="noopener noreferrer">
             Résumé
           </a>
@@ -101,7 +123,7 @@ export default function Navbar() {
             {/* render nothing until mounted to avoid an icon flash/mismatch */}
             {theme === null ? null : isDark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <a className="btn btn--solid btn--sm nav__cta" href="#contact">
+          <a className="btn btn--solid btn--sm nav__cta" href={resolveHref('#contact')}>
             Get in touch
           </a>
           <button
@@ -119,20 +141,33 @@ export default function Navbar() {
 
       {open && (
         <div id="mobile-menu" className="mobile-menu glass">
-          {navLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              aria-current={active === l.href ? 'true' : undefined}
-              onClick={() => setOpen(false)}
-            >
-              {l.label}
-            </a>
-          ))}
+          {navLinks.map((l) => {
+            const href = resolveHref(l.href);
+            const current = isLinkCurrent(l.href);
+            return l.href.startsWith('#') && isHome ? (
+              <a
+                key={l.href}
+                href={href}
+                aria-current={current}
+                onClick={() => setOpen(false)}
+              >
+                {l.label}
+              </a>
+            ) : (
+              <Link
+                key={l.href}
+                href={href}
+                aria-current={current}
+                onClick={() => setOpen(false)}
+              >
+                {l.label}
+              </Link>
+            );
+          })}
           <a href={site.resume} target="_blank" rel="noopener noreferrer">
             Résumé (PDF)
           </a>
-          <a href="#contact" onClick={() => setOpen(false)}>
+          <a href={resolveHref('#contact')} onClick={() => setOpen(false)}>
             Get in touch
           </a>
         </div>

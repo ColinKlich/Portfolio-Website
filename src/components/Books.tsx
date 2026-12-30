@@ -1,5 +1,7 @@
-import { ArrowUpRight } from 'lucide-react';
-import { books, site } from '@/content/site';
+import Link from 'next/link';
+import { ArrowRight, ArrowUpRight, BookOpen } from 'lucide-react';
+import { books, getBookAmazonCta, getBookAmazonUrl } from '@/content/books';
+import { site } from '@/content/site';
 
 export default function Books() {
   return (
@@ -14,55 +16,68 @@ export default function Books() {
               Books.
             </h2>
             <p className="lede" data-reveal>
-              Long-form is where the ideas get room to breathe. Published work lives on Amazon; here&apos;s
-              what&apos;s on the desk now.
+              Long-form is where the ideas get room to breathe. Read an opening excerpt from any
+              book here, or head straight to Amazon.
             </p>
           </div>
-          <a
-            className="btn btn--glass"
-            href={site.links.amazon}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-reveal
-          >
-            Amazon author page
-            <ArrowUpRight size={16} aria-hidden="true" />
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
+          <div className="sec-head__actions" data-reveal>
+            <Link className="btn btn--solid" href="/books">
+              All {books.length} books
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <a
+              className="btn btn--glass"
+              href={site.links.amazon}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Amazon author page
+              <ArrowUpRight size={16} aria-hidden="true" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </div>
         </div>
 
         <div className="books">
           {books.map((b) => (
-            <article key={b.title} className="book glass lift" data-reveal>
-              {b.cover && (
-                <div className="book__cover" data-reveal>
-                  <img
-                    src={b.cover}
-                    alt={b.title}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              )}
-              <span className="badge">{b.status}</span>
-              <h3>{b.title}</h3>
+            <article key={b.slug} className="book glass lift" data-reveal>
+              <Link href={`/books/${b.slug}`} className="book__cover">
+                <img
+                  src={b.cover}
+                  alt={b.coverAlt}
+                  width={180}
+                  height={270}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </Link>
+              <div className="book-card__meta">
+                <span className="badge badge--inline">
+                  {b.series ? `${b.series.name} · Book ${b.series.bookNumber}` : b.genre}
+                </span>
+                <span className="book-card__stat">{b.wordCount}</span>
+              </div>
+              <h3>
+                <Link href={`/books/${b.slug}`}>{b.shortTitle}</Link>
+              </h3>
+              {b.subtitle && !b.series && <p className="book-card__sub">{b.subtitle}</p>}
               <p className="book__premise">{b.premise}</p>
               <blockquote>&ldquo;{b.excerpt}&rdquo;</blockquote>
-              <div className="progress">
-                <div
-                  className="progress__track"
-                  role="progressbar"
-                  aria-label={`${b.title} progress`}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={b.progress}
+              <div className="book-card__actions">
+                <Link className="btn btn--solid btn--sm" href={`/books/${b.slug}`}>
+                  <BookOpen size={15} aria-hidden="true" />
+                  Read excerpt
+                </Link>
+                <a
+                  className="btn btn--ghost btn--sm"
+                  href={getBookAmazonUrl(b)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  <div className="progress__fill" style={{ width: `${b.progress}%` }} />
-                </div>
-                <div className="progress__meta">
-                  <span>{b.progressLabel}</span>
-                  <span>{b.progress}%</span>
-                </div>
+                  {getBookAmazonCta(b)}
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
               </div>
             </article>
           ))}

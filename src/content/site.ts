@@ -32,7 +32,7 @@ export const site = {
 
 export const navLinks = [
   { href: '#work', label: 'Work' },
-  { href: '#books', label: 'Books' },
+  { href: '/books', label: 'Books' },
   { href: '#content', label: 'Content' },
   { href: '#saas', label: 'Hire me' },
   { href: '#about', label: 'About' },
@@ -197,62 +197,7 @@ export const projects: Project[] = [
   },
 ];
 
-export const books = [
-  {
-    status: 'Published',
-    title: "This Is Fine: The Absurdist's Guide to the Burning Room",
-    cover: 'https://m.media-amazon.com/images/I/61m2n7YtrHL.jpg',
-    premise:
-      'Cultural criticism for people who cope by cracking the joke before the feeling lands. Drawing on Camus, Frankl, Dunbar, and KC Green, this is an absurdist guide to burnout, digital noise, and finding calm when the room is on fire.',
-    excerpt:
-      "Forty tragedies before breakfast, and your village-sized brain was never built to hold a single one of them.",
-    progress: 100,
-    progressLabel: 'Available on Amazon',
-  },
-  {
-    status: 'Published',
-    title: 'The Disgraced Son (Legacy Trilogy Book 1)',
-    cover: 'https://m.media-amazon.com/images/I/819yhB5AegL.jpg',
-    premise:
-      "Book I of The Legacy Trilogy. Kael Ashenvane, son of an executed traitor, carries a blood oath to restore his house—or die trying. A complete three-book epic fantasy series.",
-    excerpt:
-      'His father died a traitor. Kael will make the name mean something else—or die wearing it.',
-    progress: 100,
-    progressLabel: 'Available on Amazon',
-  },
-  {
-    status: 'Published',
-    title: 'The Sea of Storms (Legacy Trilogy Book 2)',
-    cover: 'https://m.media-amazon.com/images/I/81sSn-RNJlL.jpg',
-    premise:
-      "Book II of The Legacy Trilogy. The dragon-slayer legend is a lie, and the sea is the only place left to hide. A complete three-book epic fantasy series.",
-    excerpt:
-      'The dragon-slayer legend is a lie—and the sea is the only place left to hide from it.',
-    progress: 100,
-    progressLabel: 'Available on Amazon',
-  },
-  {
-    status: 'Published',
-    title: 'The Crown of Ashes (Legacy Trilogy Book 3)',
-    cover: 'https://m.media-amazon.com/images/I/81LoeNiyvOL.jpg',
-    premise:
-      "Book III of The Legacy Trilogy—the epic conclusion. The dragon he never slew is alive, and it is hunting him.",
-    excerpt: 'The dragon he never slew is alive, and it is hunting him.',
-    progress: 100,
-    progressLabel: 'Available on Amazon',
-  },
-  {
-    status: 'Published',
-    title: 'Worth More When You\'re Gone: The Quiet Economics of Being Invisible at Work',
-    cover: 'https://m.media-amazon.com/images/I/71s-o2RP4WL.jpg',
-    premise:
-      'A look at the math and blind spots inside the conference room—what preventive work costs, and what it\'s worth when you\'re gone. For readers of Bullshit Jobs, Four Thousand Weeks, and Thinking in Bets.',
-    excerpt:
-      "The better you are at your job, the less anyone sees what it costs to keep the building running.",
-    progress: 100,
-    progressLabel: 'Available on Amazon',
-  },
-];
+export { books } from './books';
 
 export const videos = [
   { title: "I built an AI tool in a weekend. Here's what broke", meta: 'Tech · 12 min', hue: 'a' },

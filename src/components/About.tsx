@@ -1,4 +1,5 @@
-import { projects, site } from '@/content/site';
+import Link from 'next/link';
+import { books, projects, site } from '@/content/site';
 
 export default function About() {
   return (
@@ -36,7 +37,11 @@ export default function About() {
           </p>
           <p>
             Right now I&apos;m splitting time between <strong>Alignlee</strong>,{' '}
-            <strong>twostrokemix</strong>, the books, and the content. My books are on{' '}
+            <strong>twostrokemix</strong>, the{' '}
+            <Link className="text-link" style={{ display: 'inline', minHeight: 0 }} href="/books">
+              books
+            </Link>
+            , and the content. Every published title is on{' '}
             <a
               className="text-link"
               style={{ display: 'inline', minHeight: 0 }}
@@ -59,7 +64,7 @@ export default function About() {
             <div className="stat">
               <dt className="stat__l">Books</dt>
               <dd className="stat__n" style={{ margin: 0, order: -1 }}>
-                2
+                {books.length}
               </dd>
             </div>
             <div className="stat">

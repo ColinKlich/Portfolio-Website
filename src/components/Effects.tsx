@@ -1,9 +1,12 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
 /** Scroll reveals (staggered per batch) + pointer-tracked glass highlight. */
 export default function Effects() {
+  const pathname = usePathname();
+
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -41,7 +44,7 @@ export default function Effects() {
       io?.disconnect();
       document.removeEventListener('pointermove', onMove);
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

@@ -27,7 +27,10 @@ const SWEEP = 270;
 const rpmToDeg = (rpm: number) => START + (Math.min(rpm, MAX_RPM) / MAX_RPM) * SWEEP;
 const polar = (deg: number, r: number) => {
   const a = (deg * Math.PI) / 180;
-  return [CX + r * Math.cos(a), CY + r * Math.sin(a)] as const;
+  return [
+    Number((CX + r * Math.cos(a)).toFixed(3)),
+    Number((CY + r * Math.sin(a)).toFixed(3)),
+  ] as const;
 };
 const arc = (fromDeg: number, toDeg: number, r: number) => {
   const [x1, y1] = polar(fromDeg, r);

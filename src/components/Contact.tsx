@@ -5,6 +5,7 @@ import { Check, Copy, Github, Instagram, Mail, Youtube } from 'lucide-react';
 import { site } from '@/content/site';
 
 const socials = [
+  { href: site.links.amazon, label: 'Amazon' },
   { href: site.links.github, label: 'GitHub', icon: Github },
   { href: site.links.youtube, label: 'YouTube', icon: Youtube },
   { href: site.links.instagram, label: 'Instagram', icon: Instagram },
